@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://theamberargonaut.github.io/sitemap.xml
