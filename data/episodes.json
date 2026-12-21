@@ -9,8 +9,96 @@
     },
     {
       "slug": "age-of-olympus",
-      "title": "The Age of Olympus",
-      "status": "upcoming"
+      "title": "The Age of Olympus: How the Greek Gods Came to Rule",
+      "status": "published",
+      "description": [
+        "After the Titans fell, who would rule the world?",
+        "Discover the rise of the Olympian gods, Zeus's legendary battle against Typhon, the division of the cosmos, and the extraordinary stories behind the gods who came to rule it.",
+        "A timeless story, gently told. Settle in, close your eyes, and let the ancient world unfold."
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "title": "The Amber Argonaut"
+        },
+        {
+          "t": "0:51",
+          "title": "I. The Morning After the War"
+        },
+        {
+          "t": "3:39",
+          "title": "II. The Child of Earth and Tartarus"
+        },
+        {
+          "t": "8:16",
+          "title": "III. The Last Storm"
+        },
+        {
+          "t": "14:44",
+          "title": "IV. The King of the Gods"
+        },
+        {
+          "t": "17:02",
+          "title": "V. Three Lots in a Bronze Bowl"
+        },
+        {
+          "t": "19:14",
+          "title": "VI. The Sea and the Kingdom Below"
+        },
+        {
+          "t": "22:08",
+          "title": "VII. Wise Metis"
+        },
+        {
+          "t": "24:26",
+          "title": "VIII. Order, Grace and the Seasons"
+        },
+        {
+          "t": "25:47",
+          "title": "IX. Demeter's Fields"
+        },
+        {
+          "t": "27:35",
+          "title": "X. The Daughters of Memory"
+        },
+        {
+          "t": "29:38",
+          "title": "XI. Queen of Olympus"
+        },
+        {
+          "t": "31:21",
+          "title": "XII. The Rocky Island"
+        },
+        {
+          "t": "36:30",
+          "title": "XIII. The Child in the Cave"
+        },
+        {
+          "t": "44:23",
+          "title": "XIV. The Day the World Stood Still"
+        },
+        {
+          "t": "46:59",
+          "title": "XV. The Hearth of Hestia"
+        },
+        {
+          "t": "49:00",
+          "title": "XVI. The Twice-Born"
+        },
+        {
+          "t": "55:02",
+          "title": "XVII. The Seat by the Fire"
+        },
+        {
+          "t": "57:23",
+          "title": "XVIII. The Song on Olympus"
+        }
+      ],
+      "number": "II",
+      "planned_title": "The Age of Olympus",
+      "youtube_id": "cOvLpGULdkY",
+      "published_at": "2026-12-14",
+      "auto": true
     }
   ]
 }
