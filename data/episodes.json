@@ -1,0 +1,16 @@
+{
+  "episodes": [
+    {
+      "slug": "out-of-chaos",
+      "title": "Out of Chaos",
+      "status": "published",
+      "youtube_id": "P9whH5WccHU",
+      "published_at": "2026-12-10"
+    },
+    {
+      "slug": "age-of-olympus",
+      "title": "The Age of Olympus",
+      "status": "upcoming"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "channel_id": "UCTZnU3X9o0o_pWrh0Y7FSNA",
+  "since": "2026-12-21T00:00:00-08:00",
+  "also_listed": [],
+  "thumbnails": [
+    {
+      "path": "assets/img/ep-{slug}-640.webp",
+      "w": 640,
+      "h": 360
+    },
+    {
+      "path": "assets/img/ep-{slug}-1280.webp",
+      "w": 1280,
+      "h": 720
+    }
+  ],
+  "pages": ".",
+  "build": [
+    [
+      "tools/amber_pages.py"
+    ]
+  ]
+}
