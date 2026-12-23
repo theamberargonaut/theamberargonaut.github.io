@@ -4,6 +4,10 @@
 This repository holds only the finished pages, so the script works on them directly: it writes saga/<slug>/, the episode's
 card on every page that shows it, "Latest episode" on the home page, and the sitemap. Every other byte stays as it is,
 and running it twice changes nothing. A page that was written by hand keeps its own introduction, figures and wording.
+
+Only the three most-viewed episodes (data/ranking.json, kept by tools/new_videos.py) are promoted: they lead the home page
+and the library in that order. Every other episode's card is hidden wherever it appears, kept in the page so it can come
+back unchanged, and its own page stays where it is.
 """
 from __future__ import annotations
 
@@ -18,7 +22,9 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://theamberargonaut.github.io/"
 MODEL = "saga/out-of-chaos/index.html"           # the page whose header and footer new pages share
 AUTO = "<!--from the video's description-->"
-CARD = re.compile(r'<article class="ep-card[^"]*">.*?</article>', re.S)
+CARD = re.compile(r'<article class="ep-card[^"]*"[^>]*>.*?</article>', re.S)
+OPEN = re.compile(r'<article class="(ep-card[^"]*)"[^>]*>')
+HIDE = ' hidden style="display:none"'            # the stylesheet gives wide cards display:grid, which beats [hidden] alone
 MONTHS = "January February March April May June July August September October November December".split()
 esc = html.escape
 
@@ -193,29 +199,75 @@ def swap_cards(e: dict, f: dict | None) -> None:
         write(path, CARD.sub(renew, text))
 
 
-def home(eps: list[dict]) -> None:
-    """Latest episode first and large, then the one before it, then anything still to come."""
-    text, library = read("index.html"), read("saga/index.html")
-    row = grab(r'<div class="ep-row">(.*?)</div>\s*</div>\s*</section>', text)
-    if not row:
-        raise SystemExit("the page layout has changed: cannot find the latest episode on the home page")
+def ranked(eps: list[dict]) -> list[dict]:
+    """Published episodes in the order the site promotes them: the ranking's three, or newest first without one."""
     out = sorted((e for e in eps if e.get("status") == "published"), key=lambda e: e["published_at"], reverse=True)
+    rank = ROOT / "data" / "ranking.json"
+    if rank.exists():
+        by_id = {e.get("youtube_id"): e for e in out}
+        top = [by_id[i] for i in json.loads(read("data/ranking.json")).get("top", []) if i in by_id][:3]
+        out = top or out[:1]
+    return out
+
+
+def slug_of(c: str) -> str:
+    return grab(r'saga/([^/"]+)/" class="ep-media"', c)
+
+
+def show_only(eps: list[dict]) -> None:
+    """Hide the card of every published episode outside the promoted ones (its own page aside), show the promoted ones,
+    and put them first in the library, in ranking order."""
+    shown = [e["slug"] for e in ranked(eps)]
+    hidden = {e["slug"] for e in eps if e.get("status") == "published"} - set(shown)
+    for p in sorted(ROOT.rglob("*.html")):
+        if ".git" in p.parts:
+            continue
+        path = p.relative_to(ROOT).as_posix()
+        text = p.read_bytes().decode("utf-8")
+
+        def mark(m):
+            c, slug = m.group(0), slug_of(m.group(0))
+            hide = slug in hidden and path != f"saga/{slug}/index.html"
+            return OPEN.sub(lambda o: f'<article class="{o.group(1)}"{HIDE if hide else ""}>', c, count=1)
+        new = CARD.sub(mark, text)
+        if path == "saga/index.html":
+            cards = list(CARD.finditer(new))
+            if cards:
+                first, last = cards[0].start(), cards[-1].end()
+                if not new[first:last].replace("".join(c.group(0) for c in cards), "").strip():   # the cards sit side by side
+                    order = sorted(cards, key=lambda c: shown.index(slug_of(c.group(0))) if slug_of(c.group(0)) in shown else len(shown))
+                    new = new[:first] + "".join(c.group(0) for c in order) + new[last:]
+        write(path, new)
+
+
+def home(eps: list[dict]) -> None:
+    """The most-viewed episode first and large, then the next, then anything still to come."""
+    text, library = read("index.html"), read("saga/index.html")
+    at = re.search(r'<div class="ep-row">(.*?)</div>\s*</div>\s*</section>', text, re.S)   # may be empty after a take-down
+    if not at:
+        raise SystemExit("the page layout has changed: cannot find the latest episode on the home page")
+    row = at.group(1)
+    out = ranked(eps)
     cards = []
     for i, e in enumerate(out[:2]):
         c = next((m.group(0) for m in CARD.finditer(library) if is_card_of(e["slug"], m.group(0))), None)
         if not c:
             raise SystemExit(f"{e['slug']} has no card in the library")
-        c = c.replace('"../', '"').replace(", ../", ", ")
+        c = OPEN.sub(lambda o: f'<article class="{o.group(1)}">', c.replace('"../', '"').replace(", ../", ", "), count=1)
         cards.append(c if i == 0 else c.replace("ep-card wide", "ep-card"))
     cards += [m.group(0) for m in CARD.finditer(row) if "is-upcoming" in m.group(0)]
-    write("index.html", text.replace(row, "".join(cards), 1))
+    text = text[:at.start(1)] + "".join(cards) + text[at.end(1):]
+    newest = max((e for e in eps if e.get("status") == "published"), key=lambda e: e["published_at"], default=None)
+    label = "Latest episode" if out and out[0] is newest else "Featured episode"
+    text = re.sub(r'(<p class="kicker">)(?:Latest|Featured) episode(</p><h2 id="latest-h">)', lambda m: m.group(1) + label + m.group(2), text, count=1)
+    write("index.html", text)
 
 
 def main() -> int:
     eps = json.loads(read("data/episodes.json"))["episodes"]
     auto = [e for e in eps if e.get("auto")]
-    if not auto:
-        print("no automatic episodes; pages left as they are")
+    if not auto and not (ROOT / "data" / "ranking.json").exists():
+        print("no automatic episodes and no ranking; pages left as they are")
         return 0
     for e in sorted((e for e in auto if e["status"] == "published"), key=lambda e: e["published_at"]):
         if not (ROOT / f"assets/img/ep-{e['slug']}-1280.webp").exists():
@@ -237,6 +289,7 @@ def main() -> int:
         shutil.rmtree(ROOT / "saga" / e["slug"], ignore_errors=True)
         write("sitemap.xml", re.sub(rf"  <url><loc>{re.escape(BASE)}saga/{re.escape(e['slug'])}/</loc>.*?</url>\n", "", read("sitemap.xml")))
     home(eps)
+    show_only(eps)
     return check(eps)
 
 
