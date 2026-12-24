@@ -1,6 +1,107 @@
 {
   "episodes": [
     {
+      "slug": "son-of-zeus-the-complete-story-of-perseus",
+      "title": "Son of Zeus: The Complete Story of PERSEUS",
+      "description": [
+        "What do you do when you have promised a king the impossible?",
+        "Follow Perseus from a bronze room beneath Argos to the shore at the edge of the world, into Medusa's cavern and along a sea monster's coast, to a prophecy no one could outrun.",
+        "A timeless story, gently told. Settle in, close your eyes, and let the ancient world unfold.",
+        "THE ENTIRE LIFE OF PERSEUS Episode III — The Complete Saga of Greek Mythology Previous episode: The Age of Olympus"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "title": "The Amber Argonaut"
+        },
+        {
+          "t": "1:25",
+          "title": "I. The Prophecy of Acrisius"
+        },
+        {
+          "t": "3:32",
+          "title": "II. Danaë and the Golden Rain"
+        },
+        {
+          "t": "7:35",
+          "title": "III. The Child Cast into the Sea"
+        },
+        {
+          "t": "11:44",
+          "title": "IV. The Island of Seriphos"
+        },
+        {
+          "t": "13:55",
+          "title": "V. Polydectes' Impossible Quest"
+        },
+        {
+          "t": "16:00",
+          "title": "VI. The Gifts of Athena and Hermes"
+        },
+        {
+          "t": "18:35",
+          "title": "VII. The Graeae"
+        },
+        {
+          "t": "22:30",
+          "title": "VIII. The Nymphs and Their Gifts"
+        },
+        {
+          "t": "25:47",
+          "title": "IX. The First Flight"
+        },
+        {
+          "t": "28:41",
+          "title": "X. The Cavern of Stone"
+        },
+        {
+          "t": "31:01",
+          "title": "XI. Beyond Oceanus"
+        },
+        {
+          "t": "33:45",
+          "title": "XII. Medusa's Final Hour"
+        },
+        {
+          "t": "37:41",
+          "title": "XIII. The Birth of Pegasus"
+        },
+        {
+          "t": "40:58",
+          "title": "XIV. Andromeda"
+        },
+        {
+          "t": "44:07",
+          "title": "XV. Ketos"
+        },
+        {
+          "t": "47:47",
+          "title": "XVI. Phineus and the Wedding Feast"
+        },
+        {
+          "t": "49:24",
+          "title": "XVII. The Return of Perseus"
+        },
+        {
+          "t": "51:38",
+          "title": "XVIII. The Gifts Returned"
+        },
+        {
+          "t": "53:24",
+          "title": "XIX. The Games at Larissa"
+        },
+        {
+          "t": "55:55",
+          "title": "XX. The Kingdom in the Stars"
+        }
+      ],
+      "number": "III",
+      "youtube_id": "IVX78m3bRoI",
+      "published_at": "2026-12-23",
+      "auto": true,
+      "status": "published"
+    },
+    {
       "slug": "out-of-chaos",
       "title": "Out of Chaos",
       "status": "published",
