@@ -98,7 +98,7 @@
     var svgNS = "http://www.w3.org/2000/svg", svg = document.createElementNS(svgNS, "svg");
     svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("aria-hidden", "true");
     canvas.appendChild(svg);
-    var labels = ["The first powers", "Children of Chaos and Earth", "Titans and their kin", "Olympians and the next generation"];
+    var labels = ["The first powers", "Children of Chaos and Earth", "Titans and their kin", "Olympians and their kin", "Children of the Olympians", "Heroes and later generations"];
     rows.forEach(function (r, gi) { var l = document.createElement("div"); l.className = "gen-label"; l.style.top = (PADY + gi * RH - 18) + "px"; l.textContent = labels[gi] || ("Generation " + (gi + 1)); canvas.appendChild(l); });
     var edges = [];
     var line = function (a, b, cls) {

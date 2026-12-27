@@ -293,3 +293,5 @@ details[open] summary::before{content:"–"}
 
 /* Phones: the Pantheon search scrolls away instead of covering a third of the screen (kept last so it wins over .pan-tools) */
 @media (max-width:760px){.pan-tools{position:static;backdrop-filter:none}}
+/* the site features only the most-viewed videos: a character page whose film cards are all hidden shows no empty "Episodes" heading ("Appears in" still links to the film) */
+.side-col .block:has(> .ep-card):not(:has(> .ep-card:not([hidden]))){display:none}
