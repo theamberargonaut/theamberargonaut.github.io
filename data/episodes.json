@@ -1,6 +1,107 @@
 {
   "episodes": [
     {
+      "slug": "hercules-the-greatest-hero-of-them-all",
+      "title": "HERCULES: The Greatest Hero of Them All",
+      "description": [
+        "Hercules was the strongest man who ever lived. He could hold the weight of the heavens on his shoulders. But could he ever forgive himself for what he had done?",
+        "Before the twelve labors, before the monsters and the legends, there was Megara and their three young sons. In a single night, he lost them all.",
+        "What followed was a journey of redemption that would take him to the furthest reaches of the ancient world, into the depths of the Underworld, and beyond the limits of mortal strength.",
+        "Tonight, settle in for the complete story of Hercules, known to the ancient Greeks as Heracles, from the serpents in his cradle to his eternal place among the stars."
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "title": "The Marsh"
+        },
+        {
+          "t": "1:05",
+          "title": "The Amber Argonaut"
+        },
+        {
+          "t": "1:35",
+          "title": "I. Alcmene"
+        },
+        {
+          "t": "5:23",
+          "title": "II. Alcides"
+        },
+        {
+          "t": "7:22",
+          "title": "III. Megara"
+        },
+        {
+          "t": "12:28",
+          "title": "IV. The Pythia"
+        },
+        {
+          "t": "14:11",
+          "title": "V. Nemea"
+        },
+        {
+          "t": "18:07",
+          "title": "VI. Lerna"
+        },
+        {
+          "t": "21:14",
+          "title": "VII. Ceryneia"
+        },
+        {
+          "t": "23:52",
+          "title": "VIII. Erymanthos"
+        },
+        {
+          "t": "25:37",
+          "title": "IX. Augeas"
+        },
+        {
+          "t": "27:23",
+          "title": "X. Stymphalos"
+        },
+        {
+          "t": "29:17",
+          "title": "XI. Crete"
+        },
+        {
+          "t": "31:03",
+          "title": "XII. Thrace"
+        },
+        {
+          "t": "32:38",
+          "title": "XIII. Hippolyta"
+        },
+        {
+          "t": "35:06",
+          "title": "XIV. Erytheia"
+        },
+        {
+          "t": "38:57",
+          "title": "XV. Atlas"
+        },
+        {
+          "t": "43:44",
+          "title": "XVI. Cerberus"
+        },
+        {
+          "t": "50:46",
+          "title": "XVII. Deianira"
+        },
+        {
+          "t": "55:10",
+          "title": "XVIII. Oeta"
+        },
+        {
+          "t": "57:38",
+          "title": "XIX. Olympus"
+        }
+      ],
+      "number": "IV",
+      "youtube_id": "d6UQtHEX8AA",
+      "published_at": "2026-12-27",
+      "auto": true,
+      "status": "published"
+    },
+    {
       "slug": "son-of-zeus-the-complete-story-of-perseus",
       "title": "Son of Zeus: The Complete Story of PERSEUS",
       "description": [
