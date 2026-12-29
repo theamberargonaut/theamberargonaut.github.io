@@ -1,6 +1,111 @@
 {
   "episodes": [
     {
+      "slug": "persephone-the-queen-of-the-underworld",
+      "title": "Persephone: The Queen of the Underworld",
+      "description": [
+        "She was gathering flowers when the ground opened. By nightfall her mother was searching for her, with a torch in each hand, and she would not stop for nine days.",
+        "This retelling of Persephone’s story takes a more modern interpretation of the ancient myth, exploring themes of independence, identity, and the complicated love between a mother and her daughter. In this telling, Persephone’s decision to eat the pomegranate seeds is an act of her own free will, a choice to forge a destiny of her own and discover who she might become beyond her mother’s protection.",
+        "Tonight, settle in for the complete story of Persephone and Demeter, from the meadow at Enna to the second throne in the hall of the dead.",
+        "PERSEPHONE: THE QUEEN OF THE UNDERWORLD Episode V — The Complete Saga of Greek Mythology"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "title": "The Garden"
+        },
+        {
+          "t": "1:17",
+          "title": "The Amber Argonaut"
+        },
+        {
+          "t": "1:51",
+          "title": "I. Demeter"
+        },
+        {
+          "t": "4:21",
+          "title": "II. Cyane"
+        },
+        {
+          "t": "6:16",
+          "title": "III. Hades"
+        },
+        {
+          "t": "9:02",
+          "title": "IV. Enna"
+        },
+        {
+          "t": "12:41",
+          "title": "V. Etna"
+        },
+        {
+          "t": "15:45",
+          "title": "VI. Acheron"
+        },
+        {
+          "t": "18:50",
+          "title": "VII. Hecate"
+        },
+        {
+          "t": "20:51",
+          "title": "VIII. Helios"
+        },
+        {
+          "t": "23:10",
+          "title": "IX. Eleusis"
+        },
+        {
+          "t": "25:53",
+          "title": "X. Iambe"
+        },
+        {
+          "t": "28:53",
+          "title": "XI. Asphodel"
+        },
+        {
+          "t": "32:19",
+          "title": "XII. Demophon"
+        },
+        {
+          "t": "35:47",
+          "title": "XIII. Cheimon"
+        },
+        {
+          "t": "39:22",
+          "title": "XIV. Lethe"
+        },
+        {
+          "t": "43:11",
+          "title": "XV. Hermes"
+        },
+        {
+          "t": "46:04",
+          "title": "XVI. Rhoia"
+        },
+        {
+          "t": "49:43",
+          "title": "XVII. Anodos"
+        },
+        {
+          "t": "52:39",
+          "title": "XVIII. Rhea"
+        },
+        {
+          "t": "58:25",
+          "title": "XIX. Triptolemus"
+        },
+        {
+          "t": "1:01:49",
+          "title": "XX. Persephone"
+        }
+      ],
+      "number": "V",
+      "youtube_id": "hdr-QeDshsQ",
+      "published_at": "2026-12-29",
+      "auto": true,
+      "status": "published"
+    },
+    {
       "slug": "hercules-the-greatest-hero-of-them-all",
       "title": "The Complete Story of HERCULES",
       "description": [
