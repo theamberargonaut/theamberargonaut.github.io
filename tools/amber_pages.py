@@ -115,7 +115,15 @@ def figures(e: dict) -> str:
         if at:
             card = re.sub(r"<span class=fig-epithet>.*?</span>", "", m.group(0)).replace('class="fig-card"', 'class="fig-card small"')
             cards.append((at.start(), card.replace('"../', '"../../').replace(", ../", ", ../../")))
-    return "".join(c for _, c in sorted(cards)[:12])
+    cards = [c for _, c in sorted(cards)[:12]]
+    # Characters who appear in the film but are not named in its YouTube text: data/extra_figures.json {episode slug: [pantheon slug]}.
+    extra = ROOT / "data" / "extra_figures.json"
+    for who in (json.loads(read("data/extra_figures.json")).get(e["slug"], []) if extra.exists() else []):
+        m = re.search(rf'<a class="fig-card" href="\.\./pantheon/{re.escape(who)}/".*?</a>', read("pantheon/index.html"), re.S)
+        if m and not any(f'pantheon/{who}/"' in c for c in cards):
+            c = re.sub(r"<span class=fig-epithet>.*?</span>", "", m.group(0)).replace('class="fig-card"', 'class="fig-card small"')
+            cards.append(c.replace('"../', '"../../').replace(", ../", ", ../../"))
+    return "".join(cards)
 
 
 def card(e: dict, f: dict, rel: str, wide: bool) -> str:
